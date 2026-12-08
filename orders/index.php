@@ -1,3 +1,11 @@
+<?php
+require_once __DIR__ . '/../config.php';
+
+if (($_SESSION['role'] ?? 'гость') !== 'админ') {
+    header('Location: /main.php');
+    exit;
+}
+?>
 <!DOCTYPE html>
 <html>
 <head>
@@ -13,17 +21,23 @@
         <div class="container">
             <div class="logo">
                 <img src="/assets/img/factory.png" alt="">
-                <h1><a href="/index.php">Завод Прогресс</a></h1>
+                <h1><a href="/main.php">Завод Прогресс</a></h1>
             </div>
             <nav>
                 <ul>
                     <li><a href="/products/index.php">Товары</a></li>
                     <li>|</li>
-                    <li class="in">Заказы</li>
+                    <li><a class="in" href="/orders/index.php">Заказы</a></li>
                     <li>|</li>
                     <li><a href="/consumers/index.php">Заказчики</a></li>
                     <li>|</li>
                     <li><a href="/shipment/index.php">Отгрузка</a></li>
+                    <li>|</li>
+                    <li><a href="/requests/index.php">Доступы и профили</a></li>
+                    <li>|</li>
+                    <li><a href="/report/index.php">Ведомость</a></li>
+                    <li>|</li>
+                    <li><a href="/php/logout.php">Выход</a></li>
                 </ul>
             </nav>
         </div>
