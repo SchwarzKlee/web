@@ -1,7 +1,7 @@
 * {
     margin: 0;
-    font-family: "unbounded";
-    background-color: #F5F0E6;
+    font-family: "unbounded", Arial, sans-serif;
+    box-sizing: border-box;
 }
 
 @font-face {
@@ -9,7 +9,9 @@
     src: url(../fonts/unbounded/noto-sans-display-regular.ttf);
 }
 
-/*HEADER */
+body {
+    background-color: #F5F0E6;
+}
 
 header {
     position: sticky;
@@ -20,40 +22,42 @@ header {
 }
 
 .container {
-    max-width: 1200px;
-    margin: 0 auto; 
-    padding: 12px 20px;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 10px 30px;
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 20px;
     background-color: #1B5E20;
 }
 
 .container .logo {
     display: flex;
     align-items: center;
-    background-color: #1B5E20;
+    flex-shrink: 0;
 }
 
 .container .logo img {
-    width: 8%;
+    width: 40px;
     height: auto;
-    background-color: #1B5E20;
+    display: block;
 }
 
 .container .logo h1 {
-    background-color: #1B5E20;
-    
+    margin: 0;
+    line-height: 1;
 }
 
 .container .logo h1 a {
-    font-size: large;
+    display: block;
+    font-size: 16px;
+    font-weight: bold;
+    line-height: 1;
     text-decoration: none;
     text-transform: uppercase;
-    font-family: "unbounded", Arial, sans-serif;
-    padding-left: 15px;
+    padding: 12px 0 12px 15px;
     color: #C95B3A;
-    background-color: #1B5E20;
 }
 
 .nav {
@@ -67,32 +71,32 @@ header {
 }
 
 header nav {
-    width: 80%;
+    margin-left: auto;
     text-transform: uppercase;
-    background-color: #C95B3A;
 }
 
 header nav ul {
     display: flex;
-    justify-content: space-evenly;
-    flex-wrap: wrap;
-    flex-direction: row;
-    padding: 2% 2%;
-    background-color: #1B5E20;
+    align-items: center;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
 }
 
 header nav ul li {
-    list-style-type: none;
-    background-color: #1B5E20;
     color: #C95B3A;
+    white-space: nowrap;
+    line-height: 1;
 }
 
 header nav ul li a {
-    text-decoration: none;
-    font-family: "unbounded", Arial, sans-serif;
-    font-size: medium;
+    display: block;
+    font-size: 16px;
     font-weight: bold;
-    background-color: #1B5E20;
+    line-height: 1;
+    text-decoration: none;
+    padding: 12px;
     color: #C95B3A;
 }
 
@@ -104,24 +108,24 @@ header nav ul li a:hover {
     color: #F5F0E6;
 }
 
-/*HEADER */
-
-/*MAIN*/
 main {
-    margin-top: 15px;
+    margin-top: 0;
+    padding: 20px 0 40px;
 }
 
-.main{
-    min-height: calc(100vh - 120px); /* header + footer */
+.main {
     display: flex;
     justify-content: center;
     align-items: center;
+    min-height: calc(100vh - 98px);
+    padding: 0 20px;
+    box-sizing: border-box;
 }
 
 .center-panel {
     background-color: aliceblue;
     width: 100%;
-    max-width: 600px;
+    max-width: 760px;
     border-radius: 8px;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
     padding: 2rem;
@@ -137,26 +141,23 @@ main {
 
 .panel {
     display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
     background-color: #D4A06E;
     width: 100%;
     border-radius: 8px;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-    padding: 2%;
+    padding: 12px 16px;
     box-sizing: border-box;
-    margin-bottom: 20px;
 }
-
-.panel p {
-    background-color: #D4A06E;
-    line-height: 1.5;
-    color: #555;
-}
-
 
 .panel a {
-    background-color: #D4A06E;
-    line-height: 1.5;
-    color: #555;
+    text-decoration: none;
+    color: #3d2b1f;
+    font-weight: 600;
+    line-height: 1.3;
+    text-align: center;
 }
 
 .panel a:hover {
@@ -164,20 +165,24 @@ main {
 }
 
 .panel img {
-    background-color: #D4A06E;
-    width: 15%;
+    width: 40px;
     height: auto;
-    margin-right: 10px;
+    flex-shrink: 0;
 }
 
 .panel-table {
     display: flex;
+    flex-wrap: wrap;
     gap: 16px;
+    justify-content: center;
+    margin-top: 20px;
 }
 
-/*MAIN*/
-
-/*TABLE*/
+.panel-table .panel {
+    flex: 1 1 200px;
+    margin-bottom: 0;
+    justify-content: center;
+}
 
 .addButton {
     display: flex;
@@ -238,8 +243,6 @@ main {
 .table tbody tr:last-child td {
     border-bottom: none;
 }
-
-/*TABLE*/
 
 .form {
     background-color: aliceblue;
@@ -326,4 +329,235 @@ main {
     width: 100%;
     max-width: 400px;
     box-sizing: border-box;
+}
+
+.doc-toolbar {
+    max-width: 900px;
+    margin: 0 auto 15px;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.doc-toolbar-year {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 18px;
+}
+
+.doc-toolbar-year a {
+    text-decoration: none;
+    color: #C95B3A;
+    font-weight: bold;
+}
+
+.doc-toolbar-year a:hover {
+    color: #1B5E20;
+}
+
+.doc-download {
+    text-decoration: none;
+    background-color: #C95B3A;
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 9px;
+    font-size: 14px;
+}
+
+.doc-download:hover {
+    background-color: #1B5E20;
+    color: #C95B3A;
+}
+
+.document {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto 40px;
+    background-color: #fff;
+    padding: 60px 70px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    box-sizing: border-box;
+}
+
+.doc-title {
+    text-align: center;
+    font-weight: bold;
+    font-size: 18px;
+    margin-bottom: 30px;
+}
+
+.doc-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    border: 2px solid #1f1f1f;
+}
+
+.doc-table th,
+.doc-table td {
+    border: 1px solid #1f1f1f;
+    padding: 8px 10px;
+    text-align: center;
+}
+
+.doc-table th {
+    background-color: #F5F0E6;
+    text-transform: uppercase;
+    font-size: 12px;
+    letter-spacing: 0.03em;
+}
+
+.doc-table .doc-group {
+    text-align: left;
+    font-weight: bold;
+    background-color: #faf8f4;
+}
+
+.doc-table .doc-total td {
+    font-weight: bold;
+    background-color: #F5F0E6;
+}
+
+.doc-table .doc-empty {
+    text-align: center;
+    padding: 20px;
+}
+
+footer {
+    display: inline-flex;
+    gap: 10px;
+    color: #C95B3A;
+}
+
+.auth-box {
+    max-width: 380px;
+    margin: 40px auto 0;
+    padding: 30px;
+    background-color: #fff;
+    border-radius: 9px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+}
+
+.auth-tabs {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 20px;
+}
+
+.auth-tabs a {
+    flex: 1;
+    text-align: center;
+    padding: 10px;
+    border-radius: 9px;
+    text-decoration: none;
+    color: #C95B3A;
+    font-weight: bold;
+    background-color: #F5F0E6;
+}
+
+.auth-tabs a.active {
+    background-color: #C95B3A;
+    color: #fff;
+}
+
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.auth-form input:not([type="checkbox"]) {
+    padding: 12px 15px;
+    border: 1px solid #d8cfc2;
+    border-radius: 9px;
+    font-size: 15px;
+}
+
+.auth-form input:focus {
+    outline: none;
+    border-color: #C95B3A;
+}
+
+.auth-remember {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    color: #555;
+    cursor: pointer;
+}
+
+.auth-form button {
+    padding: 12px;
+    background-color: #C95B3A;
+    color: #fff;
+    border: none;
+    border-radius: 9px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.auth-form button:hover {
+    background-color: #1B5E20;
+}
+
+.auth-error {
+    background-color: #fdecea;
+    color: #a8321e;
+    padding: 10px;
+    border-radius: 6px;
+    font-size: 14px;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.auth-switch {
+    text-align: center;
+    font-size: 14px;
+    margin: 0;
+}
+
+.auth-switch a {
+    color: #C95B3A;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.auth-switch a:hover {
+    color: #1B5E20;
+}
+
+.request-block {
+    margin-top: 25px;
+    text-align: center;
+}
+
+.request-block p {
+    color: #1B5E20;
+    font-size: 15px;
+}
+
+.request-block button {
+    background-color: #C95B3A;
+    color: #1f1f1f;
+    border: 2px solid #1f1f1f;
+    border-radius: 9px;
+    padding: 8px 20px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.request-block button:hover {
+    background-color: #1B5E20;
+    border-color: #C95B3A;
+    color: #C95B3A;
+}
+
+.panel.panel-green {
+    background-color: #1B5E20;
+    color: #C95B3A;
+    text-align: center;
+    margin-bottom: 20px;
 }
