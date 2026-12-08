@@ -1,3 +1,11 @@
+<?php
+require_once __DIR__ . '/../config.php';
+
+if (($_SESSION['role'] ?? 'гость') !== 'админ') {
+    header('Location: /main.php');
+    exit;
+}
+?>
 <!DOCTYPE html>
 <html>
 <head>
@@ -13,7 +21,7 @@
         <div class="container">
             <div class="logo">
                 <img src="/assets/img/factory.png" alt="">
-                <h1><a href="/assets/index.php">Завод Прогресс</a></h1>
+                <h1><a href="/main.php">Завод Прогресс</a></h1>
             </div>
             <nav>
                 <ul>
@@ -23,7 +31,13 @@
                     <li>|</li>
                     <li><a href="/consumers/index.php">Заказчики</a></li>
                     <li>|</li>
-                    <li class="in">Отгрузка</li>
+                    <li><a class="in" href="/shipment/index.php">Отгрузка</a></li>
+                    <li>|</li>
+                    <li><a href="/requests/index.php">Доступы и профили</a></li>
+                    <li>|</li>
+                    <li><a href="/report/index.php">Ведомость</a></li>
+                    <li>|</li>
+                    <li><a href="/php/logout.php">Выход</a></li>
                 </ul>
             </nav>
         </div>
@@ -38,6 +52,8 @@
                 <tr>
                     <th>№</th>
                     <th>Товар</th>
+                    <th>Номер договора</th>
+                    <th>Плановая отгрузка</th>
                     <th>Дата отгрузки</th>
                     <th>Количество</th>
                     <th>Статус</th>
@@ -51,12 +67,15 @@
                 $sql = '
                     SELECT 
                         z.ID_отгрузки,  
-                        t.Наименование AS Товар, 
+                        t.Наименование AS Товар,
+                        o.`Номер договора` AS Заказ,
                         z.`Дата отгрузки`, 
                         z.Количество,
-                        z.Статус
+                        z.Статус,
+                        z.Плановая
                     FROM `отгрузка` z
-                    JOIN `товар` t ON z.ID_товара = t.ID_товара
+                    JOIN `товар`  t ON t.ID_товара = z.ID_товара
+                    JOIN `заказ`  o ON o.ID_заказа = z.ID_заказа
                     ORDER BY z.ID_отгрузки ASC
                 ';
                 $stmt = mysqli_prepare($conn, $sql);
@@ -72,6 +91,8 @@
                             <tr>
                                 <td>$counter</td>
                                 <td>".$row['Товар']."</td>
+                                <td>".$row['Заказ']."</td>
+                                <td>".$row['Плановая']."</td>
                                 <td>".$row['Дата отгрузки']."</td>
                                 <td>".$row['Количество']."</td>
                                 <td>".$row['Статус']."</td>
