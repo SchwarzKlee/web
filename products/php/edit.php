@@ -1,6 +1,6 @@
 <?php
 if (empty($_POST)) {
-    header('Location: /products/index.php');
+    header('Location: /products/createAndEdit.php');
     exit();
 }
 require_once __DIR__ . '/../../config.php';
