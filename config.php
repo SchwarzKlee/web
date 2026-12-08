@@ -20,3 +20,17 @@ if (!$conn) {
 }
 
 mysqli_set_charset($conn, 'utf8mb4');
+
+session_start();
+
+if (!empty($_SESSION['user_id'])
+    && !empty($_SESSION['expires'])
+    && time() > $_SESSION['expires']) {
+    $_SESSION = [];
+    session_destroy();
+}
+
+if (empty($_SESSION['user_id'])) {
+    $_SESSION['role'] = 'гость';
+}
+?>
